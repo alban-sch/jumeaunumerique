@@ -11,6 +11,10 @@ Modèle-Vue-Présentation.
 
 Le projet est géré par le moteur de production 'gradle'.
 
+## Description du logiciel
+
+This project is the modeling of a factory process to create new production lines.
+
 ## Organisation du projet
  
 Le projet a la structure suivante :
@@ -39,10 +43,6 @@ Le projet a la structure suivante :
             └── resources
 
 ## Repartition des roles
-
-## Description
-
-This project is the modeling of a factory process to create new production lines.
 
 #### Chef de projet : Arkam Yanis
 
