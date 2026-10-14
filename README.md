@@ -1,16 +1,16 @@
 # JumeauNumerique
 
-
-
 ## Repartition des roles
 
-Chef de projet : Arkam Yanis
+## Description
 
-Responsable de version : Camille Corbière, Schlosser Alban
+#### Chef de projet : Arkam Yanis
 
-Architecte :
+### Responsable de version : Camille Corbière, Schlosser Alban
 
-Développeur :
+#### Architecte :
+
+#### Développeur :
 - Abdourahamane-Alhassane Abdoul-Kader
 - Corbiere Camille
 - Dridi Jamel-Eddine
