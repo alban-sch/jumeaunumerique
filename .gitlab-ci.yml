@@ -1,0 +1,35 @@
+image: gradle:jdk25
+
+variables:
+  # Using a fresh runtime for each build to isolate each runtime from any previous builds.
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+  # Proxy ENSICAEN
+  http_proxy: http://193.49.200.22:3128
+  https_proxy: http://193.49.200.22:3128
+  HTTP_PROXY: http://193.49.200.22:3128
+  HTTPS_PROXY: http://193.49.200.22:3128
+
+before_script:
+  - chmod +x gradlew
+  - mv gradle.properties.ci gradle.properties
+
+build:
+  tags:
+    - gitlab-runner-ensicaen
+  script:
+    - ./gradlew -Pci --console=plain --build-cache assemble
+  only:
+    - master
+    - production
+
+test:
+  tags:
+    - gitlab-runner-ensicaen
+  coverage: '/Coverage Total: ([0-9]{1,3})%/'
+  script:
+    - ./gradlew -Pci -i --console=plain test jacocoTestReport
+    - cat build/jacocoHtml/index.html | grep -o 'Total[^%]*%' | sed 's/<.*>/ /; s/Total/Coverage Total:/'
+  only:
+    - master
+    - production
