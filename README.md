@@ -4,6 +4,8 @@
 
 ## Description
 
+This project is the modeling of a factory process to create new production lines.
+
 #### Chef de projet : Arkam Yanis
 
 #### Responsable de version : Camille Corbière, Schlosser Alban
