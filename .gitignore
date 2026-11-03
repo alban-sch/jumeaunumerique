@@ -9,3 +9,5 @@
 # Gradle.gitignore
 .gradle
 /build/
+bin/
+*.class
