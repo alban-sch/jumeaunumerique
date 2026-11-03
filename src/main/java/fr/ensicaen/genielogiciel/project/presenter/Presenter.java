@@ -1,6 +1,5 @@
 package fr.ensicaen.genielogiciel.project.presenter;
 
-import fr.ensicaen.genielogiciel.project.model.User;
 import fr.ensicaen.genielogiciel.project.view.ImageViewer;
 import fr.ensicaen.genielogiciel.project.view.L10n;
 import fr.ensicaen.genielogiciel.project.view.LoginView;
@@ -10,9 +9,13 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public final class Presenter {
-    private final User _user = new User();
+    private String _nickname;
     private ILoginView _loginView;
     private ImageViewer _view;
+
+    public Presenter() {
+        _nickname = "";
+    }
 
     public void setLoginView( LoginView loginView ) {
         _loginView = loginView;
@@ -23,12 +26,12 @@ public final class Presenter {
             _loginView.displayError(L10n.getString("error.nickname"));
         } else {
             _loginView.close();
-            _user.setNickname(nickname);
+            _nickname = nickname;
             try {
                 ImageViewer view = ImageViewer.ImageViewerFactory.createView();
                 view.setPresenter(this);
                 setView(view);
-                view.setTitle(_user.getNickname());
+                view.setTitle(_nickname);
                 view.show();
             } catch (IOException ignored) {
                 // Nothing to do
@@ -53,6 +56,6 @@ public final class Presenter {
     }
 
     public String getUsername() {
-        return _user.getNickname();
+        return _nickname;
     }
 }
