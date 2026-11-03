@@ -1,6 +1,5 @@
 package fr.ensicaen.genielogiciel.project.view;
 
-import fr.ensicaen.genielogiciel.project.Main;
 import fr.ensicaen.genielogiciel.project.presenter.Presenter;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +16,12 @@ public final class ImageViewer {
     private static Stage _stage;
     @FXML
     private Label titleLabel;
+    @FXML
+    private Label stockLabel;
+    @FXML
+    private Label processedLabel;
+    @FXML
+    private Label statusLabel;
     @FXML
     private ImageView imageView;
     private Presenter _presenter;
@@ -36,6 +41,12 @@ public final class ImageViewer {
     public void setTitle( String username ) {
         String message = L10n.getString("project.hello", username);
         titleLabel.setText(message);
+    }
+
+    public void updateMachine(int stock, int processed, String status) {
+        stockLabel.setText("Stock: " + stock);
+        processedLabel.setText("Processed: " + processed);
+        statusLabel.setText("Machine: " + status);
     }
 
     @FXML
@@ -64,5 +75,6 @@ public final class ImageViewer {
             _stage = stage;
             return view;
         }
+
     }
 }
