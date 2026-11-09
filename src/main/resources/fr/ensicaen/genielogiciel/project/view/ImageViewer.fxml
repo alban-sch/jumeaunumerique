@@ -24,6 +24,7 @@
 
     <center>
         <VBox spacing="16" styleClass="vbox">
+         <Label fx:id="titleLabel" />
              <VBox alignment="CENTER" spacing="8">
                  <Label text="Machine" />
                  <Rectangle arcHeight="5" arcWidth="5" fill="#9099a3" height="90" stroke="BLACK" width="90" />
