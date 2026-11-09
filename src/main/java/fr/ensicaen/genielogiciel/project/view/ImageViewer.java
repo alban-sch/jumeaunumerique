@@ -43,7 +43,7 @@ public final class ImageViewer {
         titleLabel.setText(message);
     }
 
-    public void updateMachine(int stock, int processed, String status) {
+    public void updateView(int stock, int processed, String status) {
         stockLabel.setText("Stock: " + stock);
         processedLabel.setText("Processed: " + processed);
         statusLabel.setText("Machine: " + status);

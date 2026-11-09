@@ -6,6 +6,11 @@ import fr.ensicaen.genielogiciel.project.model.Stock;
 import fr.ensicaen.genielogiciel.project.view.ImageViewer;
 import fr.ensicaen.genielogiciel.project.view.L10n;
 import fr.ensicaen.genielogiciel.project.view.LoginView;
+import javafx.scene.image.Image;
+
+import java.io.IOException;
+import java.io.InputStream;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.image.Image;
@@ -21,9 +26,25 @@ public final class Presenter {
     private Timeline _simulationTimer;
     private ChaineProduction _chaine;
     private Controleur _controleur;
+    private int stock = 10;
+    private int processed = 0;
+    private Timeline machineTimeline;
+
+    private MachineM1 machine;
+    private RobotMobile robot;
+    private StockBrut SBrut;
+    private StockFini SFini;
+
 
     public Presenter() {
         _nickname = "";
+    }
+
+    public Presenter(MachineM1 machine, RobotMobile robot, StockBrut SBrut, StockFini SFini) {
+        this.machine = machine;
+        this.robot = robot;
+        this.SBrut = SBrut;
+        this.SFini = SFini;
     }
 
     public void setLoginView( LoginView loginView ) {
