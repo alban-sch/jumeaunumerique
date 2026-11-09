@@ -37,9 +37,12 @@ public final class RobotMobile {
     }
 
     private void servirMachine( Machine machine ) {
-        machine.evacuerLot();
+    if (machine.getNombreDeLots() == 0) {
         machine.chargerLot(new Lot(_compteurLotsCrees++));
+    } else {
+        machine.evacuerLot();
     }
+}
 
     public int getPosition() {
         return _position;
