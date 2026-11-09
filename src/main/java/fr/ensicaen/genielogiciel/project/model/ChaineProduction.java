@@ -58,7 +58,7 @@ public final class ChaineProduction {
         for (Machine machine : _machines) {
             machine.usinerUnTick();
         }
-        _robot.agirUnTick(_machines, _stocksBruts, _stocksFinis);
+        _robot.agirUnTick(_machines);
     }
 
     public List<Machine> getMachines() {
