@@ -10,6 +10,7 @@ public final class ChaineProduction {
     private final List<StockFini> _stocksFinis;
     private final RobotMobile _robot;
     private int _ticksTotaux = 0;
+    private int _prochainIdLot = 1;
 
     public ChaineProduction() {
         _machines = new ArrayList<>();
@@ -41,15 +42,13 @@ public final class ChaineProduction {
                 new MachineM3()
         );
 
-        int idLotInitial = 1;
         for (Machine machine : configurationC1) {
-            _machines.add(machine);
-            StockBrut stockBrut = new StockBrut();
-            // Pré-remplissage du StockBrut (2 lots max) pour que la simulation démarre[cite: 3]
-            stockBrut.ajouterLot(new Lot(idLotInitial++));
-            stockBrut.ajouterLot(new Lot(idLotInitial++));
-            _stocksBruts.add(stockBrut);
-            _stocksFinis.add(new StockFini());
+        _machines.add(machine);
+        StockBrut stockBrut = new StockBrut();
+        stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+        stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+        _stocksBruts.add(stockBrut);
+        _stocksFinis.add(new StockFini());
         }
     }
 
@@ -59,6 +58,20 @@ public final class ChaineProduction {
             machine.usinerUnTick();
         }
         _robot.agirUnTick(_machines);
+        entretenirStocks();
+    }
+
+    private void entretenirStocks() {
+        for (StockBrut stockBrut : _stocksBruts) {
+            if (stockBrut.estVide()) {
+                stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+            }
+        }
+        for (StockFini stockFini : _stocksFinis) {
+            if (stockFini.estPlein()) {
+                stockFini.retirerLot();
+            }
+        }
     }
 
     public List<Machine> getMachines() {
