@@ -1,4 +1,4 @@
-package fr.ensicaen.genielogiciel.project.controller;
+package fr.ensicaen.genielogiciel.project.model;
 
 import fr.ensicaen.genielogiciel.project.model.ChaineProduction;
 import fr.ensicaen.genielogiciel.project.model.Machine;
@@ -16,16 +16,9 @@ public class Controleur {
     }
 
     public void avancerUnTick() {
-        _tempsGlobal++;
-
-  
-        for (Machine machine : _chaineProduction.getMachines()) {
-            machine.usinerUnTick();
-        }
-
-        _robot.agirUnTick(_chaineProduction.getMachines());
-    }
-
+    _tempsGlobal++;
+    _chaineProduction.executerUnTick();
+}
 
     public void simulerEnContinu(int nombreDeTicks) {
         for (int i = 0; i < nombreDeTicks; i++) {

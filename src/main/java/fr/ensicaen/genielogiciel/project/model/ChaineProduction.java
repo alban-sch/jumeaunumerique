@@ -52,14 +52,16 @@ public final class ChaineProduction {
         }
     }
 
-    public void executerUnTick() {
-        _ticksTotaux++;
-        for (Machine machine : _machines) {
-            machine.usinerUnTick();
-        }
-        _robot.agirUnTick(_machines);
-        entretenirStocks();
+public void executerUnTick() {
+    _ticksTotaux++;
+    for (Machine machine : _machines) {
+        machine.usinerUnTick();
     }
+    
+    _robot.agirUnTick(_machines, _stocksBruts, _stocksFinis);
+    
+    entretenirStocks();
+}
 
     private void entretenirStocks() {
         for (StockBrut stockBrut : _stocksBruts) {

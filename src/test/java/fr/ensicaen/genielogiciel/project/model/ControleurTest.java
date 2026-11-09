@@ -1,4 +1,4 @@
-package fr.ensicaen.genielogiciel.project.controller;
+package fr.ensicaen.genielogiciel.project.model;
 
 import fr.ensicaen.genielogiciel.project.model.ChaineProduction;
 import fr.ensicaen.genielogiciel.project.model.Machine;
