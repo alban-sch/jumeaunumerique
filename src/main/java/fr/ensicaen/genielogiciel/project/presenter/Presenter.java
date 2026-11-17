@@ -1,24 +1,26 @@
 package fr.ensicaen.genielogiciel.project.presenter;
 
+import fr.ensicaen.genielogiciel.project.model.ChaineProduction;
+import fr.ensicaen.genielogiciel.project.model.Controleur;
+import fr.ensicaen.genielogiciel.project.model.Stock;
 import fr.ensicaen.genielogiciel.project.view.ImageViewer;
 import fr.ensicaen.genielogiciel.project.view.L10n;
 import fr.ensicaen.genielogiciel.project.view.LoginView;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.image.Image;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.io.InputStream;
-
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.util.Duration;
 
 public final class Presenter {
     private String _nickname;
     private ILoginView _loginView;
     private ImageViewer _view;
-    private int stock = 10;
-    private int processed = 0;
-    private Timeline machine;
+    private Timeline _simulationTimer;
+    private ChaineProduction _chaine;
+    private Controleur _controleur;
 
     public Presenter() {
         _nickname = "";
@@ -68,28 +70,25 @@ public final class Presenter {
     }
 
     public void processStock() {
-        if (stock == 0) {
-            updateView("Waiting");
-            return;
-        }
+        _chaine = new ChaineProduction();
+        _chaine.initialiserConfigurationC1();
+        _controleur = new Controleur(_chaine, _chaine.getRobot());
 
-        updateView("Processing");
+        updateView("Initialisé (Tick 0)");
 
-        machine = new Timeline(new KeyFrame(Duration.seconds(2), event -> {
-            stock--;
-            processed++;
-            if (stock == 0) {
-                machine.stop();
-                updateView("Waiting");
-                return;
-            }
-            updateView("Processing");
+        _simulationTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+            _controleur.avancerUnTick();
+            String etat = "Tick " + _controleur.getTempsGlobal()
+                    + " | Robot pos : " + _chaine.getRobot().getPosition();
+            updateView(etat);
         }));
-        machine.setCycleCount(Timeline.INDEFINITE);
-        machine.play();
+        _simulationTimer.setCycleCount(Timeline.INDEFINITE);
+        _simulationTimer.play();
     }
 
-    private void updateView(String status) {
-        _view.updateMachine(stock, processed, status);
+    private void updateView( String status ) {
+        int totalStockBrut = _chaine.getStocksBruts().stream().mapToInt(Stock::getTaille).sum();
+        int totalStockFini = _chaine.getStocksFinis().stream().mapToInt(Stock::getTaille).sum();
+        _view.updateMachine(totalStockBrut, totalStockFini, status);
     }
 }
