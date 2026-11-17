@@ -15,6 +15,10 @@ public final class RobotMobile {
     }
 
     public void agirUnTick( List<Machine> machines ) {
+        agirUnTick(machines, null, null);
+    }
+
+    public void agirUnTick( List<Machine> machines, List<StockBrut> stocksBruts, List<StockFini> stocksFinis ) {
         if (_cible == null || !machines.get(_cible).appelleRobot()) {
             OptionalInt choix = _reglePriorite.choisirMachineCible(machines, _position);
             _cible = choix.isPresent() ? choix.getAsInt() : null;
@@ -31,21 +35,47 @@ public final class RobotMobile {
         } else if (_position > _cible) {
             _position--;
         } else {
-            servirMachine(machines.get(_cible));
+            StockBrut sb = (stocksBruts != null && _cible < stocksBruts.size()) ? stocksBruts.get(_cible) : null;
+            StockFini sf = (stocksFinis != null && _cible < stocksFinis.size()) ? stocksFinis.get(_cible) : null;
+            servirMachine(machines.get(_cible), sb, sf);
             _cible = null;
         }
     }
 
-    private void servirMachine( Machine machine ) {
-    if (machine.getNombreDeLots() == 0) {
-        machine.chargerLot(new Lot(_compteurLotsCrees++));
-    } else {
-        machine.evacuerLot();
+    private void servirMachine( Machine machine, StockBrut stockBrut, StockFini stockFini ) {
+        if (stockFini == null || !stockFini.estPlein()) {
+            try {
+                Lot lotUsine = machine.evacuerLot();
+                if (stockFini != null) {
+                    stockFini.ajouterLot(lotUsine);
+                }
+            } catch (IllegalStateException ignored) {
+            }
+        }
+
+        if (stockBrut != null) {
+            if (!stockBrut.estVide()) {
+                Lot lotBrut = stockBrut.retirerLot();
+                try {
+                    machine.chargerLot(lotBrut);
+                } catch (IllegalStateException ignored) {
+                    stockBrut.ajouterLot(lotBrut);
+                }
+            }
+        } else {
+            try {
+                machine.chargerLot(new Lot(_compteurLotsCrees++));
+            } catch (IllegalStateException ignored) {
+            }
+        }
     }
-}
 
     public int getPosition() {
         return _position;
+    }
+
+    public void setPosition( int position ) {
+        _position = position;
     }
 
     public Integer getCible() {
