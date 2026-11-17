@@ -1,60 +1,28 @@
 [<img src="https://www.ensicaen.fr/wp-content/uploads/2017/02/LogoEnsicaen.gif" width="256" >](https://www.ensicaen.fr)
 
-# Projet de Jumeau numérique
-==========================
+# Jumeau Numérique d'Atelier
 
-## Description du projet
+## Présentation du projet
 
-Ce projet contient un exemple d'une application graphique écrite en Java avec
-la bibliothèque graphique JavaFX. Elle est basée sur le patron d'architecture
-Modèle-Vue-Présentation.
+Ce logiciel est un **jumeau numérique d'une ligne de production industrielle**, développé en Java avec la bibliothèque graphique **JavaFX** dans le cadre du cours de Génie Logiciel à l'ENSICAEN.
 
-Le projet est géré par le moteur de production 'gradle'.
+L'application permet de modéliser, configurer et simuler en temps réel le fonctionnement d'un atelier automatisé avant sa mise en service réelle afin d'identifier les goulets d'étranglement et d'optimiser les flux :
+* **Postes d'usinage (`M1`, `M2`, `M3`) :** Chaque type de machine possède son propre temps de traitement, une capacité limitée (1 lot en cours d'usinage, 1 lot en attente) et un taux de panne configurable.
+* **Gestion des stocks (`StockBrut`, `StockFini`) :** Chaque machine est associée à un bac d'entrée et un bac de sortie bornés strictement à 2 lots maximum.
+* **Robot mobile autonome :** Un robot unique se déplace le long de la ligne pour alimenter les machines en matières premières et évacuer les pièces finies selon différentes stratégies d'ordonnancement (`R1`, `R2`, `R3`).
+* **Interface multilingue :** L'application est disponible en **Français** et en **Anglais**.
 
-## Description du logiciel
+## Architecture logicielle
 
-This project is the modeling of a factory process to create new production lines.
+Le projet repose sur une architecture **MVP** stricte :
+* **Modèle :** Contient l'intégralité de la logique métier de l'usine en Java pur, sans aucune dépendance à JavaFX. Les algorithmes de décision du robot s'appuient sur le patron de conception *Stratégie*.
+* **Vue :** Gère uniquement l'affichage graphique (fenêtre de paramétrage et tableau de bord temps réel de l'atelier) et l'internationalisation via des fichiers de ressources.
+* **Presenter :** Assure la liaison entre le Modèle et la Vue et cadence la boucle de simulation tick par tick sans bloquer le thread graphique.
 
-## Organisation du projet
- 
-Le projet a la structure suivante :
+## Compilation, tests et exécution
 
-    .
-    │
-    ├── build.gradle, settings.gradle, gradle.properties
-    │
-    ├── .gitlab-ci.yml
-    │
-    └── src
-        ├── main
-        │   ├── java
-        │   │      ├── fr.ensicaen.genielogiciel.project/*.java
-        │   │      ├── fr.ensicaen.genielogiciel.project.model/*.java
-        │   │      ├── fr.ensicaen.genielogiciel.project.presenter/*.java
-        │   │      └── fr.ensicaen.genielogiciel.project.view/*.java
-        │   │
-        │   └── resources
-        │          ├── fr.ensicaen.genielogiciel.project/view/*.fxml
-        │          ├── fr.ensicaen.genielogiciel.project/view/*.css
-        │          └── fr.ensicaen.genielogiciel.project/MessageBundle_*.properties
-        ├── test
-            ├── java
-            │      └── fr.ensicaen.genielogiciel.project/*.java
-            └── resources
+Le projet utilise **Gradle** (Java 17+ / JavaFX 17). Toutes les commandes s'exécutent à la racine du dépôt :
 
-## Repartition des roles
-
-#### Chef de projet : Arkam Yanis
-
-#### Responsable de version : Camille Corbière, Schlosser Alban
-
-#### Architecte :
-
-#### Développeur :
-- Abdourahamane-Alhassane Abdoul-Kader
-- Corbiere Camille
-- Dridi Jamel-Eddine
-- Ebnou Abderrahman
-- Kugathasan Sajeevan
-- Schlosser Alban
-- Sekkaoui Hamza
+* **Lancer l'application :**
+  ```bash
+  ./gradlew run
