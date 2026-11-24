@@ -10,11 +10,11 @@
     <top>
         <MenuBar prefHeight="16.0" prefWidth="433.0">
             <menus>
-                <Menu text="File">
+                <Menu text="%menu.file">
                     <items>
                         <MenuItem onAction="#onDisplayImage" text="%display_image.button.text" />
                         <SeparatorMenuItem />
-                        <MenuItem onAction="#exitApplication" text="Exit" />
+                        <MenuItem onAction="#exitApplication" text="%menu.exit" />
                     </items>
                 </Menu>
             </menus>
