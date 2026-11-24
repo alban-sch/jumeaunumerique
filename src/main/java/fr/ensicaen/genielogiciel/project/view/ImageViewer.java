@@ -43,10 +43,10 @@ public final class ImageViewer {
         titleLabel.setText(message);
     }
 
-    public void updateMachine(int stock, int processed, String status) {
-        stockLabel.setText("Stock: " + stock);
-        processedLabel.setText("Processed: " + processed);
-        statusLabel.setText("Machine: " + status);
+    public void updateMachine( int stock, int processed, String status ) {
+        stockLabel.setText(L10n.getString("stock.label", stock));
+        processedLabel.setText(L10n.getString("processed.label", processed));
+        statusLabel.setText(L10n.getString("machine.status.label", status));
     }
 
     @FXML

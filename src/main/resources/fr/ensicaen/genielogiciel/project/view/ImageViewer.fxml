@@ -10,11 +10,11 @@
     <top>
         <MenuBar prefHeight="16.0" prefWidth="433.0">
             <menus>
-                <Menu text="File">
+                <Menu text="%menu.file">
                     <items>
                         <MenuItem onAction="#onDisplayImage" text="%display_image.button.text" />
                         <SeparatorMenuItem />
-                        <MenuItem onAction="#exitApplication" text="Exit" />
+                        <MenuItem onAction="#exitApplication" text="%menu.exit" />
                     </items>
                 </Menu>
             </menus>
@@ -24,16 +24,16 @@
     <center>
         <VBox spacing="16" styleClass="vbox">
             <Label fx:id="titleLabel" styleClass="title" textAlignment="CENTER" />
-            <Label fx:id="stockLabel" text="Stock: 10" />
-            <Label fx:id="statusLabel" text="Machine: Waiting" />
-            <Label fx:id="processedLabel" text="Processed: 0" />
+            <Label fx:id="stockLabel" text="%label.stock" />
+            <Label fx:id="statusLabel" text="%machine.waiting" />
+            <Label fx:id="processedLabel" text="%label.stock" />
             <HBox alignment="CENTER" spacing="30">
                 <VBox alignment="CENTER" spacing="8">
-                    <Label text="Stock" />
+                    <Label text="%label.stock" />
                     <Rectangle arcHeight="30" arcWidth="30" fill="#ff5acb" height="90" stroke="BLACK" width="90" />
                 </VBox>
                 <VBox alignment="CENTER" spacing="8">
-                    <Label text="Machine" />
+                    <Label text="%label.machine" />
                     <Rectangle arcHeight="5" arcWidth="5" fill="#9099a3" height="90" stroke="BLACK" width="90" />
                 </VBox>
             </HBox>

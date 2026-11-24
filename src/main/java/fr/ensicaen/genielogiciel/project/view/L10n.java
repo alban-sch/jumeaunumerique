@@ -10,7 +10,10 @@ public final class L10n {
     private static ResourceBundle _language;
 
     public static ResourceBundle getMessageBundle() {
-        return ResourceBundle.getBundle("fr.ensicaen.genielogiciel.project.MessageBundle");
+        if (_language == null) {
+            return ResourceBundle.getBundle("fr.ensicaen.genielogiciel.project.MessageBundle");
+        }
+        return _language;
     }
 
     public static String getString( final String key ) {
