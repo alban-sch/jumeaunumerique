@@ -1,6 +1,7 @@
 package fr.ensicaen.genielogiciel.project.presenter;
 
 import fr.ensicaen.genielogiciel.project.model.ChaineProduction;
+import fr.ensicaen.genielogiciel.project.model.AbstractMachine;
 import fr.ensicaen.genielogiciel.project.model.Controleur;
 import fr.ensicaen.genielogiciel.project.model.Stock;
 import fr.ensicaen.genielogiciel.project.view.ImageViewer;
@@ -13,6 +14,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 public final class Presenter {
     private String _nickname;
@@ -87,8 +89,16 @@ public final class Presenter {
     }
 
     private void updateView( String status ) {
-        int totalStockBrut = _chaine.getStocksBruts().stream().mapToInt(Stock::getTaille).sum();
-        int totalStockFini = _chaine.getStocksFinis().stream().mapToInt(Stock::getTaille).sum();
-        _view.updateMachine(totalStockBrut, totalStockFini, status);
+        List<ImageViewer.MachineState> machines = _chaine.getMachines().stream()
+                .map(m -> new ImageViewer.MachineState(
+                        m.getType(),
+                        m instanceof AbstractMachine am ? am.getNombreDeLots() : 0,
+                        m.appelleRobot()))
+                .toList();
+        List<Integer> stocksBruts = _chaine.getStocksBruts().stream().map(Stock::getTaille).toList();
+        List<Integer> stocksFinis = _chaine.getStocksFinis().stream().map(Stock::getTaille).toList();
+
+        _view.updateFactory(machines, stocksBruts, stocksFinis,
+                _chaine.getRobot().getPosition(), _chaine.getRobot().getCible(), status);
     }
 }
