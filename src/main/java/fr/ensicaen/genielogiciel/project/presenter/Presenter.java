@@ -85,9 +85,10 @@ public final class Presenter {
 
         _simulationTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             _controleur.avancerUnTick();
+            String tempsFormate = formaterTemps(_controleur.getTempsGlobal());
             String etat = L10n.getString(
                     "simulation.status.running",
-                    _controleur.getTempsGlobal(),
+                    tempsFormate,
                     _chaine.getRobot().getPosition()
             );
             updateView(etat);
@@ -96,6 +97,24 @@ public final class Presenter {
         _simulationTimer.play();
     }
 
+
+
+
+
+    private String formaterTemps( int totalSecondes ) {
+        int heures = totalSecondes / 3600;
+        int minutes = (totalSecondes % 3600) / 60;
+        int secondes = totalSecondes % 60;
+
+        if (heures > 0) {
+            return String.format("%dh %02dmin %02ds", heures, minutes, secondes);
+        }
+        if (minutes > 0) {
+            return String.format("%dmin %02ds", minutes, secondes);
+        }
+        return secondes + "s";
+
+    }
     private void updateView( String status ) {
         List<ImageViewer.MachineState> machines = _chaine.getMachines().stream()
                 .map(m -> new ImageViewer.MachineState(
