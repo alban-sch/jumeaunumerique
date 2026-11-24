@@ -7,6 +7,7 @@ import fr.ensicaen.genielogiciel.project.view.ImageViewer;
 import fr.ensicaen.genielogiciel.project.view.L10n;
 import fr.ensicaen.genielogiciel.project.view.LoginView;
 import javafx.animation.KeyFrame;
+import java.util.Locale;
 import javafx.animation.Timeline;
 import javafx.scene.image.Image;
 import javafx.util.Duration;
@@ -24,6 +25,10 @@ public final class Presenter {
 
     public Presenter() {
         _nickname = "";
+    }
+
+    public void changeLanguage( Locale locale ) {
+        L10n.setLocale(locale);
     }
 
     public void setLoginView( LoginView loginView ) {
@@ -74,12 +79,15 @@ public final class Presenter {
         _chaine.initialiserConfigurationC1();
         _controleur = new Controleur(_chaine, _chaine.getRobot());
 
-        updateView("Initialisé (Tick 0)");
+        updateView(L10n.getString("simulation.status.initialized"));
 
         _simulationTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             _controleur.avancerUnTick();
-            String etat = "Tick " + _controleur.getTempsGlobal()
-                    + " | Robot pos : " + _chaine.getRobot().getPosition();
+            String etat = L10n.getString(
+                    "simulation.status.running",
+                    _controleur.getTempsGlobal(),
+                    _chaine.getRobot().getPosition()
+            );
             updateView(etat);
         }));
         _simulationTimer.setCycleCount(Timeline.INDEFINITE);
