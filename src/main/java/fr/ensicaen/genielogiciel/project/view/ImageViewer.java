@@ -3,13 +3,16 @@ package fr.ensicaen.genielogiciel.project.view;
 import fr.ensicaen.genielogiciel.project.presenter.Presenter;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.io.IOException;
 
 public final class ImageViewer {
@@ -25,20 +28,22 @@ public final class ImageViewer {
     @FXML
     private ImageView imageView;
     private Presenter _presenter;
+    @FXML
+    private HBox machinesContainer;
 
     public void show() {
         _stage.show();
     }
 
-    public void setPresenter( Presenter presenter ) {
+    public void setPresenter(Presenter presenter) {
         _presenter = presenter;
     }
 
-    public void displayImage( Image image ) {
+    public void displayImage(Image image) {
         imageView.setImage(image);
     }
 
-    public void setTitle( String username ) {
+    public void setTitle(String username) {
         String message = L10n.getString("project.hello", username);
         titleLabel.setText(message);
     }
@@ -76,5 +81,17 @@ public final class ImageViewer {
             return view;
         }
 
+    }
+
+    public void displayMachines(List<Machine> machines) {
+
+        machinesContainer.getChildren().clear();
+
+        for (Machine machine : machines) {
+
+            VBox machineBox = createMachine(machine);
+
+            machinesContainer.getChildren().add(machineBox);
+        }
     }
 }
