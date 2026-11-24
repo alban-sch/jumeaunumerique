@@ -10,4 +10,8 @@ public interface Machine {
     void chargerLot( Lot lot );
 
     Lot evacuerLot();
+    
+    boolean estEnPanne();
+
+    void basculerPanne();
 }
