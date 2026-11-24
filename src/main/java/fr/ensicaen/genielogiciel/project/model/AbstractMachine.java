@@ -1,6 +1,10 @@
 package fr.ensicaen.genielogiciel.project.model;
+import java.util.Random;
 
 public abstract class AbstractMachine implements Machine {
+    private final double _tauxPanne;
+    private final Random _random;
+    private boolean _enPanne;
     private static final int CAPACITE = 2;
     private final String _type;
     private final int _tempsUsinage;
@@ -10,11 +14,24 @@ public abstract class AbstractMachine implements Machine {
     private Lot _lotTermine;
 
     protected AbstractMachine( String type, int tempsUsinage ) {
+        this(type, tempsUsinage, 0.0, new Random());
+    }
+
+    protected AbstractMachine( String type, int tempsUsinage, double tauxPanne ) {
+        this(type, tempsUsinage, tauxPanne, new Random());
+    }
+
+    protected AbstractMachine( String type, int tempsUsinage, double tauxPanne, Random random ) {
         if (tempsUsinage <= 0) {
             throw new IllegalArgumentException("Le temps d'usinage doit être positif");
         }
+        if (tauxPanne < 0.0 || tauxPanne > 1.0) {
+            throw new IllegalArgumentException("Le taux de panne doit être compris entre 0 et 1");
+        }
         _type = type;
         _tempsUsinage = tempsUsinage;
+        _tauxPanne = tauxPanne;
+        _random = random;
     }
 
     @Override
@@ -24,13 +41,19 @@ public abstract class AbstractMachine implements Machine {
 
     @Override
     public boolean appelleRobot() {
-        // Le robot doit venir : soit pour évacuer un lot fini, soit pour alimenter une machine vide
+        if (_enPanne) {
+            return false;
+        }
         return _lotTermine != null || getNombreDeLots() == 0;
     }
 
     @Override
     public void usinerUnTick() {
-        if (_lotEnCours == null) {
+        if (_lotEnCours == null|| _enPanne) {
+            return;
+        }
+        if(_random.nextDouble() < _tauxPanne){
+            _enPanne = true;
             return;
         }
         if (_tempsRestant > 0) {
@@ -39,6 +62,18 @@ public abstract class AbstractMachine implements Machine {
         if (_tempsRestant == 0 && _lotTermine == null) {
             terminerUsinage();
         }
+    }
+    @Override
+    public boolean estEnPanne(){
+        return _enPanne;
+    }
+    @Override
+    public void basculerPanne(){
+        _enPanne = !_enPanne;
+    }
+
+    public double getTauxPanne(){
+        return _tauxPanne;
     }
 
     @Override
