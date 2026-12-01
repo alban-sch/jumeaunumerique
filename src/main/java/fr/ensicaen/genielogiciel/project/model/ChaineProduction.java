@@ -27,41 +27,62 @@ public final class ChaineProduction {
     }
 
     public void initialiserConfigurationC1() {
+        initialiserConfiguration(7);
+    }
+
+    public void initialiserConfiguration( int nbMachines ) {
         _machines.clear();
         _stocksBruts.clear();
         _stocksFinis.clear();
         _ticksTotaux = 0;
 
-        List<Machine> configurationC1 = List.of(
-                new MachineM1(),
-                new MachineM1(),
-                new MachineM2(),
-                new MachineM2(),
-                new MachineM3(),
-                new MachineM3(),
-                new MachineM3()
-        );
+        List<Machine> machinesACreer = new ArrayList<>();
+        if (nbMachines == 7) {
+            machinesACreer.addAll(List.of(
+                    new MachineM1(),
+                    new MachineM1(),
+                    new MachineM2(),
+                    new MachineM2(),
+                    new MachineM3(),
+                    new MachineM3(),
+                    new MachineM3()
+            ));
+        } else {
+            for (int i = 0; i < nbMachines; i++) {
+                switch (i % 3) {
+                    case 0:
+                        machinesACreer.add(new MachineM1());
+                        break;
+                    case 1:
+                        machinesACreer.add(new MachineM2());
+                        break;
+                    default:
+                        machinesACreer.add(new MachineM3());
+                        break;
+                }
+            }
+        }
 
-        for (Machine machine : configurationC1) {
-        _machines.add(machine);
-        StockBrut stockBrut = new StockBrut();
-        stockBrut.ajouterLot(new Lot(_prochainIdLot++));
-        stockBrut.ajouterLot(new Lot(_prochainIdLot++));
-        _stocksBruts.add(stockBrut);
-        _stocksFinis.add(new StockFini());
+        for (Machine machine : machinesACreer) {
+            _machines.add(machine);
+            StockBrut stockBrut = new StockBrut();
+            stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+            stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+            _stocksBruts.add(stockBrut);
+            _stocksFinis.add(new StockFini());
         }
     }
 
-public void executerUnTick() {
-    _ticksTotaux++;
-    for (Machine machine : _machines) {
-        machine.usinerUnTick();
+    public void executerUnTick() {
+        _ticksTotaux++;
+        for (Machine machine : _machines) {
+            machine.usinerUnTick();
+        }
+
+        _robot.agirUnTick(_machines, _stocksBruts, _stocksFinis);
+
+        entretenirStocks();
     }
-    
-    _robot.agirUnTick(_machines, _stocksBruts, _stocksFinis);
-    
-    entretenirStocks();
-}
 
     private void entretenirStocks() {
         for (StockBrut stockBrut : _stocksBruts) {
