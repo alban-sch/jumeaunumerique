@@ -46,6 +46,8 @@ public final class ImageViewer {
     private static final Color MACHINE_DONE = Color.web("#ffcc80");
     private static final Color MACHINE_RUNNING = Color.web("#a5d6a7");
     private static final Color TARGET_STROKE = Color.web("#1565c0");
+    private static final Color MACHINE_BROKEN = Color.web("#bdbdbd");
+
 
     private static Stage _stage;
     @FXML
@@ -89,7 +91,7 @@ public final class ImageViewer {
         titleLabel.setText(message);
     }
 
-    public record MachineState( String type, int lots, boolean callsRobot ) {
+    public record MachineState( String type, int lots, boolean callsRobot, boolean enPanne ) {
     }
 
     public void updateFactory( List<MachineState> machines, List<Integer> rawStocks, List<Integer> finishedStocks,
@@ -105,15 +107,15 @@ public final class ImageViewer {
             boolean isTarget = robotTarget != null && robotTarget == i;
             box.setStroke(isTarget ? TARGET_STROKE : Color.BLACK);
             box.setStrokeWidth(isTarget ? 4 : 1);
-            _machineInfos.get(i).setText("Lots : " + machine.lots());
+            _machineInfos.get(i).setText(L10n.getString("buildFactory.lots") + machine.lots());
 
             fillSlot(_rawSlots.get(i), _rawCounts.get(i), rawStocks.get(i), RAW_LOT);
             fillSlot(_finishedSlots.get(i), _finishedCounts.get(i), finishedStocks.get(i), FINISHED_LOT);
         }
         moveRobotTo(robotPosition);
 
-        stockLabel.setText("Stock brut : " + rawStocks.stream().mapToInt(Integer::intValue).sum());
-        processedLabel.setText("Stock fini : " + finishedStocks.stream().mapToInt(Integer::intValue).sum());
+        stockLabel.setText(L10n.getString("buildFactory.rawStock") + rawStocks.stream().mapToInt(Integer::intValue).sum());
+        processedLabel.setText(L10n.getString("buildFactory.processedStock") + finishedStocks.stream().mapToInt(Integer::intValue).sum());
         statusLabel.setText(status);
     }
 
@@ -143,9 +145,9 @@ public final class ImageViewer {
 
         for (int i = 0; i < count; i++) {
             double x = columnX(i);
-            addStock(x, RAW_STOCK_Y, "Stock brut", Color.web("#ffd6f0"), _rawSlots, _rawCounts);
-            addMachine(x, machines.get(i));
-            addStock(x, FINISHED_STOCK_Y, "Stock fini", Color.web("#d7f0d9"), _finishedSlots, _finishedCounts);
+            addStock(x, RAW_STOCK_Y, L10n.getString("buildFactory.rawStock"), Color.web("#ffd6f0"), _rawSlots, _rawCounts);
+            addMachine(i, x, machines.get(i));
+            addStock(x, FINISHED_STOCK_Y, L10n.getString("buildFactory.processedStock"), Color.web("#d7f0d9"), _finishedSlots, _finishedCounts);
             addLabel("P" + i, x, RAIL_Y + 8, "caption");
         }
 
@@ -184,7 +186,7 @@ public final class ImageViewer {
         counts.add(count);
     }
 
-    private void addMachine( double x, MachineState state ) {
+    private void addMachine(int index, double x, MachineState state ) {
         Rectangle box = new Rectangle(x, MACHINE_Y, COLUMN_WIDTH, MACHINE_HEIGHT);
         box.setArcWidth(6);
         box.setArcHeight(6);
@@ -193,11 +195,21 @@ public final class ImageViewer {
         factoryPane.getChildren().add(box);
         _machineBoxes.add(box);
 
+        box.setOnMouseClicked(event -> {
+            if (_presenter != null) {
+                _presenter.basculerPanne(index);
+            }
+        });
+        box.setStyle("-fx-cursor: hand;");
+
+
         Label type = addLabel(state.type(), x, MACHINE_Y + 12, "machine-title");
+        type.setMouseTransparent(true);
         type.setPrefWidth(COLUMN_WIDTH);
         type.setAlignment(Pos.CENTER);
 
         Label info = addLabel("", x, MACHINE_Y + 48, "machine-info");
+        info.setMouseTransparent(true);
         info.setPrefWidth(COLUMN_WIDTH);
         info.setAlignment(Pos.CENTER);
         _machineInfos.add(info);
@@ -219,7 +231,7 @@ public final class ImageViewer {
         body.setFill(Color.web("#2962ff"));
         body.setStroke(Color.BLACK);
 
-        Label text = new Label("Robot");
+        Label text = new Label(L10n.getString("buildFactory.robot"));
         text.getStyleClass().add("robot-label");
 
         StackPane robot = new StackPane(body, text);
@@ -248,6 +260,10 @@ public final class ImageViewer {
     }
 
     private static Color colorOf( MachineState machine ) {
+        if (machine.enPanne()) {
+            return MACHINE_BROKEN;
+        }
+
         if (machine.lots() == 0) {
             return MACHINE_STARVED;
         }

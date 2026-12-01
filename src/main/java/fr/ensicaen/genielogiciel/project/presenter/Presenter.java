@@ -56,6 +56,29 @@ public final class Presenter {
         }
     }
 
+    public void basculerPanne(int index) {
+        if (_chaine == null
+                || index < 0
+                || index >= _chaine.getMachines().size()) {
+            return;
+        }
+
+        if (_chaine.getMachines().get(index) instanceof AbstractMachine machine) {
+            machine.basculerPanne();
+
+            String tempsFormate = formaterTemps(_controleur.getTempsGlobal());
+
+            String etat = L10n.getString(
+                    "simulation.status.running",
+                    tempsFormate,
+                    _chaine.getRobot().getPosition()
+            );
+
+            updateView(etat);
+        }
+    }
+
+
     public void setView( ImageViewer view ) {
         _view = view;
     }
@@ -120,7 +143,9 @@ public final class Presenter {
                 .map(m -> new ImageViewer.MachineState(
                         m.getType(),
                         m instanceof AbstractMachine am ? am.getNombreDeLots() : 0,
-                        m.appelleRobot()))
+                        m.appelleRobot(),
+                        m instanceof AbstractMachine am && am.estEnPanne()
+                ))
                 .toList();
         List<Integer> stocksBruts = _chaine.getStocksBruts().stream().map(Stock::getTaille).toList();
         List<Integer> stocksFinis = _chaine.getStocksFinis().stream().map(Stock::getTaille).toList();

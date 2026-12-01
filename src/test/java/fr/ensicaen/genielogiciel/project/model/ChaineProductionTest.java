@@ -35,4 +35,45 @@ class ChaineProductionTest {
         assertNotNull(chaine.getRobot());
         assertEquals(1, chaine.getStocksBruts().get(0).getTaille());
     }
+
+    @Test
+    void should_initialize_configuration_with_4_machines() {
+        ChaineProduction chaine = new ChaineProduction();
+        chaine.initialiserConfiguration(4);
+
+        List<Machine> machines = chaine.getMachines();
+        assertEquals(4, machines.size());
+        assertEquals(4, chaine.getStocksBruts().size());
+        assertEquals(4, chaine.getStocksFinis().size());
+        assertEquals(0, chaine.getTicksTotaux());
+
+        assertEquals("M1", machines.get(0).getType());
+        assertEquals("M2", machines.get(1).getType());
+        assertEquals("M3", machines.get(2).getType());
+        assertEquals("M1", machines.get(3).getType());
+
+        for (int i = 0; i < 4; i++) {
+            assertEquals(2, chaine.getStocksBruts().get(i).getTaille());
+            assertEquals(0, chaine.getStocksFinis().get(i).getTaille());
+        }
+    }
+
+    @Test
+    void should_initialize_configuration_with_10_machines() {
+        ChaineProduction chaine = new ChaineProduction();
+        chaine.initialiserConfiguration(10);
+
+        List<Machine> machines = chaine.getMachines();
+        assertEquals(10, machines.size());
+        assertEquals(10, chaine.getStocksBruts().size());
+        assertEquals(10, chaine.getStocksFinis().size());
+        assertEquals(0, chaine.getTicksTotaux());
+
+        String[] typesAttendus = {"M1", "M2", "M3", "M1", "M2", "M3", "M1", "M2", "M3", "M1"};
+        for (int i = 0; i < 10; i++) {
+            assertEquals(typesAttendus[i], machines.get(i).getType());
+            assertEquals(2, chaine.getStocksBruts().get(i).getTaille());
+            assertEquals(0, chaine.getStocksFinis().get(i).getTaille());
+        }
+    }
 }
