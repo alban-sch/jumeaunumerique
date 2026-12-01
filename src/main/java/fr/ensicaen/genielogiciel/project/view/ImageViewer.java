@@ -146,7 +146,7 @@ public final class ImageViewer {
         for (int i = 0; i < count; i++) {
             double x = columnX(i);
             addStock(x, RAW_STOCK_Y, L10n.getString("buildFactory.rawStock"), Color.web("#ffd6f0"), _rawSlots, _rawCounts);
-            addMachine(x, machines.get(i));
+            addMachine(i, x, machines.get(i));
             addStock(x, FINISHED_STOCK_Y, L10n.getString("buildFactory.processedStock"), Color.web("#d7f0d9"), _finishedSlots, _finishedCounts);
             addLabel("P" + i, x, RAIL_Y + 8, "caption");
         }
