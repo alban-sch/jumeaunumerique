@@ -46,6 +46,8 @@ public final class ImageViewer {
     private static final Color MACHINE_DONE = Color.web("#ffcc80");
     private static final Color MACHINE_RUNNING = Color.web("#a5d6a7");
     private static final Color TARGET_STROKE = Color.web("#1565c0");
+    private static final Color MACHINE_BROKEN = Color.web("#bdbdbd");
+
 
     private static Stage _stage;
     @FXML
@@ -89,7 +91,7 @@ public final class ImageViewer {
         titleLabel.setText(message);
     }
 
-    public record MachineState( String type, int lots, boolean callsRobot ) {
+    public record MachineState( String type, int lots, boolean callsRobot, boolean enPanne ) {
     }
 
     public void updateFactory( List<MachineState> machines, List<Integer> rawStocks, List<Integer> finishedStocks,
@@ -144,7 +146,7 @@ public final class ImageViewer {
         for (int i = 0; i < count; i++) {
             double x = columnX(i);
             addStock(x, RAW_STOCK_Y, "Stock brut", Color.web("#ffd6f0"), _rawSlots, _rawCounts);
-            addMachine(x, machines.get(i));
+            addMachine(i, x, machines.get(i));
             addStock(x, FINISHED_STOCK_Y, "Stock fini", Color.web("#d7f0d9"), _finishedSlots, _finishedCounts);
             addLabel("P" + i, x, RAIL_Y + 8, "caption");
         }
@@ -184,7 +186,7 @@ public final class ImageViewer {
         counts.add(count);
     }
 
-    private void addMachine( double x, MachineState state ) {
+    private void addMachine(int index, double x, MachineState state ) {
         Rectangle box = new Rectangle(x, MACHINE_Y, COLUMN_WIDTH, MACHINE_HEIGHT);
         box.setArcWidth(6);
         box.setArcHeight(6);
@@ -193,11 +195,21 @@ public final class ImageViewer {
         factoryPane.getChildren().add(box);
         _machineBoxes.add(box);
 
+        box.setOnMouseClicked(event -> {
+            if (_presenter != null) {
+                _presenter.basculerPanne(index);
+            }
+        });
+        box.setStyle("-fx-cursor: hand;");
+
+
         Label type = addLabel(state.type(), x, MACHINE_Y + 12, "machine-title");
+        type.setMouseTransparent(true);
         type.setPrefWidth(COLUMN_WIDTH);
         type.setAlignment(Pos.CENTER);
 
         Label info = addLabel("", x, MACHINE_Y + 48, "machine-info");
+        info.setMouseTransparent(true);
         info.setPrefWidth(COLUMN_WIDTH);
         info.setAlignment(Pos.CENTER);
         _machineInfos.add(info);
@@ -248,6 +260,10 @@ public final class ImageViewer {
     }
 
     private static Color colorOf( MachineState machine ) {
+        if (machine.enPanne()) {
+            return MACHINE_BROKEN;
+        }
+
         if (machine.lots() == 0) {
             return MACHINE_STARVED;
         }
