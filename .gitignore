@@ -1,13 +1,20 @@
 # User-specific stuff:
-
 *~
 
-# IntelliJ
+# IntelliJ / Eclipse / VS Code
 /out/
 /.idea/
+/.settings/
+/.vscode/
+.classpath
+.project
 
-# Gradle.gitignore
+# Gradle
 .gradle
 /build/
 bin/
 *.class
+
+# Crash logs JVM
+hs_err_pid*.log
+replay_pid*.log
