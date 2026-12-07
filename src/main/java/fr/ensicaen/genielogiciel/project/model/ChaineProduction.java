@@ -75,24 +75,28 @@ public final class ChaineProduction {
 
     public void executerUnTick() {
         _ticksTotaux++;
+        entretenirStocks();
+
         for (Machine machine : _machines) {
             machine.usinerUnTick();
         }
 
         _robot.agirUnTick(_machines, _stocksBruts, _stocksFinis);
-
-        entretenirStocks();
     }
 
     private void entretenirStocks() {
         for (StockBrut stockBrut : _stocksBruts) {
             if (stockBrut.estVide()) {
-                stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+                while (!stockBrut.estPlein()) {
+                    stockBrut.ajouterLot(new Lot(_prochainIdLot++));
+                }
             }
         }
         for (StockFini stockFini : _stocksFinis) {
             if (stockFini.estPlein()) {
-                stockFini.retirerLot();
+                while (!stockFini.estVide()) {
+                    stockFini.retirerLot();
+                }
             }
         }
     }

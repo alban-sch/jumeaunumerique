@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -153,6 +155,14 @@ public final class ImageViewer {
 
         _robotNode = createRobot();
         factoryPane.getChildren().add(_robotNode);
+
+        if (_stage != null) {
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            double targetWidth = Math.min(width + 40, screenBounds.getWidth() * 0.95);
+            _stage.setWidth(Math.max(850, targetWidth));
+            _stage.setHeight(Math.min(720, screenBounds.getHeight() * 0.92));
+            _stage.centerOnScreen();
+        }
     }
 
     private void addStock( double x, double y, String caption, Color background,
