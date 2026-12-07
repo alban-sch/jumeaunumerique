@@ -30,6 +30,10 @@ public final class LoginView implements ILoginView {
     @FXML
     private TextField _nbMachine;
     @FXML
+    private Label _ruleLabel;
+    @FXML
+    private ComboBox<String> _ruleComboBox;
+    @FXML
     private Label _languageLabel;
     @FXML
     private ComboBox<String> _languageComboBox;
@@ -44,6 +48,10 @@ public final class LoginView implements ILoginView {
         String currentLang = Locale.getDefault().getLanguage();
         _languageComboBox.setValue("en".equals(currentLang) ? LANG_EN : LANG_FR);
         _languageComboBox.setOnAction(event -> onLanguageChanged());
+
+        _nbMachine.setText("7");
+        _ruleComboBox.getItems().addAll("R1", "R2", "R3", "R4", "R5");
+        _ruleComboBox.setValue("R1");
     }
 
     public void setPresenter( Presenter presenter ) {
@@ -61,12 +69,14 @@ public final class LoginView implements ILoginView {
 
     @Override
     public void displayError( String message ) {
-        _errorMessage.setText(message);
+        if (_errorMessage != null) {
+            _errorMessage.setText(message);
+        }
     }
 
     @FXML
     private void onClickOnStartGame() {
-        _presenter.start(_nickName.getText());
+        _presenter.start(_nickName.getText(), _nbMachine.getText(), _ruleComboBox.getValue());
     }
 
     private void onLanguageChanged() {
@@ -86,10 +96,11 @@ public final class LoginView implements ILoginView {
         }
         _loginLabel.setText(L10n.getString("login.message.text"));
         _machineCountLabel.setText(L10n.getString("machine.count.text"));
+        _ruleLabel.setText(L10n.getString("login.rule.text"));
         _languageLabel.setText(L10n.getString("login.language.text"));
         _launchButton.setText(L10n.getString("launch.button.text"));
-        if (!_errorMessage.getText().isEmpty()) {
-            _errorMessage.setText(L10n.getString("error.nickname"));
+        if (_errorMessage != null && !_errorMessage.getText().isEmpty()) {
+            _errorMessage.setText("");
         }
     }
 

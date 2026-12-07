@@ -13,20 +13,26 @@
         <RowConstraints minHeight="50.0" vgrow="NEVER" />
         <RowConstraints minHeight="50.0" vgrow="NEVER" />
         <RowConstraints minHeight="50.0" vgrow="NEVER" />
+        <RowConstraints minHeight="50.0" vgrow="NEVER" />
         <RowConstraints minHeight="50.0" prefHeight="30.0" vgrow="NEVER" />
-        <RowConstraints minHeight="50.0" prefHeight="30.0" vgrow="NEVER" />
+        <RowConstraints minHeight="35.0" prefHeight="30.0" vgrow="NEVER" />
     </rowConstraints>
     <children>
         <Label fx:id="_loginLabel" alignment="CENTER" prefHeight="16.0" prefWidth="160.0" styleClass="text" text="%login.message.text" GridPane.columnIndex="0" GridPane.rowIndex="0" />
         <TextField fx:id="_nickName" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-        <Label fx:id="_machineCountLabel" alignment="CENTER" prefHeight="16.0" prefWidth="160.0" styleClass="text" text="%machine.count.text" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-        <TextField fx:id="_nbMachine" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-
         <Label fx:id="_languageLabel" alignment="CENTER" prefHeight="16.0" prefWidth="160.0" styleClass="text" text="%login.language.text" GridPane.columnIndex="0" GridPane.rowIndex="1" />
         <ComboBox fx:id="_languageComboBox" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-        <Button fx:id="_launchButton" defaultButton="true" onAction="#onClickOnStartGame" prefWidth="200.0" text="%launch.button.text" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+        <Label fx:id="_machineCountLabel" alignment="CENTER" prefHeight="16.0" prefWidth="160.0" styleClass="text" text="%machine.count.text" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="_nbMachine" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label fx:id="_ruleLabel" alignment="CENTER" prefHeight="16.0" prefWidth="160.0" styleClass="text" text="%login.rule.text" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <ComboBox fx:id="_ruleComboBox" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Button fx:id="_launchButton" defaultButton="true" onAction="#onClickOnStartGame" prefWidth="200.0" text="%launch.button.text" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+
+        <Label fx:id="_errorMessage" style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
     </children>
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />

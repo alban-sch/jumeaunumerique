@@ -43,6 +43,8 @@
                 <Label styleClass="caption" text="%label.state.vide"/>
                 <Rectangle width="14" height="14" fill="WHITE" stroke="#1565c0" strokeWidth="3"/>
                 <Label styleClass="caption" text="%label.aimRobot"/>
+                <Rectangle width="14" height="14" fill="#bdbdbd" stroke="BLACK"/>
+                <Label styleClass="caption" text="%label.state.panne"/>
             </HBox>
             <ScrollPane fitToHeight="true" fitToWidth="true" pannable="true" prefHeight="100">
                 <content>
